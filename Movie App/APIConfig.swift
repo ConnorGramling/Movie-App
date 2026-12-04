@@ -34,7 +34,7 @@ struct APIConfig: Decodable {
         } catch let error as DecodingError {
             throw APIConfigError.decodingFailed(underlyingError: error)
         } catch {
-            throw APIConfigError.dataLoadingFailing(underlyingError: error)
+            throw APIConfigError.dataLoadingFailed(underlyingError: error)
         }
     }
 }

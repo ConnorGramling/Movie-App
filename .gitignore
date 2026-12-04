@@ -15,3 +15,6 @@ build/
 
 # Sensitive API keys and credentials
 APIConfig.json
+
+# AI instructions
+CLAUDE.md

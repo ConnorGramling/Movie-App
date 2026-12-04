@@ -66,10 +66,10 @@ struct HomeView: View {
                             HorizontalListView(header: Constants.trendingTVString, titles: viewModel.trendingTV) { title in
                                 titleDetailPath.append(title)
                             }
-                            HorizontalListView(header: Constants.TopRatedMovieString, titles: viewModel.topRatedMovies) { title in
+                            HorizontalListView(header: Constants.topRatedMovieString, titles: viewModel.topRatedMovies) { title in
                                 titleDetailPath.append(title)
                             }
-                            HorizontalListView(header: Constants.TopRatedTVString, titles: viewModel.topRatedTV) { title in
+                            HorizontalListView(header: Constants.topRatedTVString, titles: viewModel.topRatedTV) { title in
                                 titleDetailPath.append(title)
                             }
                             

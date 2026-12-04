@@ -46,18 +46,18 @@ struct DataFetcher {
         }
 
         let trailerSearch =
-            title + YoutubeURLSrtings.space.rawValue
-            + YoutubeURLSrtings.trailer.rawValue  // enum instead of hardcoding
+            title + YoutubeURLStrings.space.rawValue
+            + YoutubeURLStrings.trailer.rawValue  // enum instead of hardcoding
 
         guard
             let fetchVideoURL = URL(string: baseSearchURL)?.appending(
                 queryItems: [
                     URLQueryItem(
-                        name: YoutubeURLSrtings.queryShorten.rawValue,
+                        name: YoutubeURLStrings.queryShorten.rawValue,
                         value: trailerSearch
                     ),
                     URLQueryItem(
-                        name: YoutubeURLSrtings.key.rawValue,
+                        name: YoutubeURLStrings.key.rawValue,
                         value: searchAPIKey
                     ),
                 ])
@@ -119,17 +119,17 @@ struct DataFetcher {
             throw NetworkError.urlBuildFailed
         }
         
-        var urlQuerryItems = [
+        var urlQueryItems = [
             URLQueryItem(name: "api_key", value: apiKey)
         ]
         
         if let searchPhrase {   // if search phrase present add to url
-            urlQuerryItems.append(URLQueryItem(name: "query", value: searchPhrase))
+            urlQueryItems.append(URLQueryItem(name: "query", value: searchPhrase))
         }
 
         guard let url = URL(string: baseURL)?
                 .appending(path: path)
-                .appending(queryItems: urlQuerryItems)
+                .appending(queryItems: urlQueryItems)
         else {
             throw NetworkError.urlBuildFailed
         }
