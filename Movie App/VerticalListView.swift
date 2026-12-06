@@ -18,20 +18,14 @@ struct VerticalListView: View {
             NavigationLink {        // simpler way to create navigation but loses features
                 TitleDetailView(title: title)
             } label: {
-                AsyncImage(url: URL(string: title.posterPath ?? "")) { image in
-                    HStack {
-                        image
-                            .resizable()
-                            .scaledToFit()
-                            .clipShape(.rect(cornerRadius: 10))
-                            .padding(5)
+                HStack {    // text outside the poster so the name shows even while loading or with no poster
+                    PosterImage(posterPath: title.posterPath)
+                        .clipShape(.rect(cornerRadius: 10))
+                        .padding(5)
 
-                        Text((title.name ?? title.title) ?? "")  //tv or movie
-                            .font(.system(size: 14))
-                            .bold()
-                    }
-                } placeholder: {
-                    ProgressView()
+                    Text((title.name ?? title.title) ?? "")  //tv or movie
+                        .font(.system(size: 14))
+                        .bold()
                 }
                 .frame(height: 150)
             }

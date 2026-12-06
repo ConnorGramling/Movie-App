@@ -49,6 +49,7 @@ class Title: Decodable, Identifiable, Hashable {
     static var previewTitles = [
         Title(id: 1, title: "Monsters Inc", name: "Monsters Inc", overview: "A movie about Monsters Inc", posterPath: Constants.testTitleURL),
         Title(id: 2, title: "Pulp Fiction", name: "Pulp Fiction", overview: "A movie about Pulp Fiction", posterPath: Constants.testTitleURL2),
-        Title(id: 3, title: "Movie movie", name: "Movie movie", overview: "A movie about Movies", posterPath: Constants.testTitleURL3)
+        Title(id: 3, title: "Movie movie", name: "Movie movie", overview: "A movie about Movies", posterPath: Constants.testTitleURL3),
+        Title(id: 4, title: "No Poster", name: "No Poster", overview: "A movie with no poster", posterPath: nil)  // shows the fallback image in previews
     ]
 }

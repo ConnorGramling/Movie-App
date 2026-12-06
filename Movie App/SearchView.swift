@@ -26,16 +26,9 @@ struct SearchView: View {
                 
                 LazyVGrid(columns: [GridItem(), GridItem(), GridItem()]) {
                     ForEach(searchViewModel.searchTitles) { title in
-                        AsyncImage(url: URL(string: title.posterPath ?? "")) {
-                            image in
-                            image
-                                .resizable()
-                                .scaledToFit()
-                                .clipShape(.rect(cornerRadius: 10))
-                        } placeholder: {
-                            ProgressView()
-                        }
-                        .frame(width: 120, height: 200)
+                        PosterImage(posterPath: title.posterPath)
+                            .clipShape(.rect(cornerRadius: 10))
+                            .frame(width: 120, height: 200)
                         .onTapGesture {
                             navigationPath.append(title)
                         }

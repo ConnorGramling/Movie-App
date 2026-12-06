@@ -20,15 +20,9 @@ struct HorizontalListView: View {
             ScrollView (.horizontal) {
                 LazyHStack {
                     ForEach(titles) {title in
-                        AsyncImage(url: URL(string: title.posterPath ?? "")) {image in
-                            image
-                                .resizable()
-                                .scaledToFit()
-                                .clipShape(RoundedRectangle(cornerRadius: 10))
-                        } placeholder: {
-                            ProgressView()  //place holder while images are loading, loading ring
-                        }
-                        .frame(width: 120, height: 200)
+                        PosterImage(posterPath: title.posterPath)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                            .frame(width: 120, height: 200)
                         .onTapGesture {
                             onSelect(title)
                         }

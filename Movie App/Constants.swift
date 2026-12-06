@@ -32,6 +32,7 @@ struct Constants {
     static let downloadIconString = "arrow.down.to.line"
     static let tvIconString = "tv"
     static let movieIconString = "movieclapper"
+    static let posterFallbackIconString = "film"
     
     //URLs
     static let testTitleURL =  "https://image.tmdb.org/t/p/w500/iXD2VjzyXmOGJrR0Kt46IUpH3DE.jpg"
