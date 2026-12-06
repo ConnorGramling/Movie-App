@@ -13,5 +13,4 @@ change upcoming and download to use navigationpath instead of link also make giv
 
 ## Cleanup
 - rename NetworkError.badURLResponse - it's really a bad HTTP status code
-- getTitles() sets .fetching even when data is cached, causes flicker on Home
 - search toggle button starts its own Task which can race with the debounced .task(id:) search

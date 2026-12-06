@@ -10,7 +10,7 @@ import SwiftData
 
 struct HomeView: View {
     
-    let viewModel = ViewModel()
+    @State private var viewModel = ViewModel()
     @State private var titleDetailPath = NavigationPath()
     @Environment(\.modelContext) var modelContext
     
@@ -83,6 +83,9 @@ struct HomeView: View {
                 }
                 .task {
                     await viewModel.getTitles()
+                }
+                .refreshable {
+                    await viewModel.refreshTitles()
                 }
                 .navigationDestination(for: Title.self) { title in
                     TitleDetailView(title: title)

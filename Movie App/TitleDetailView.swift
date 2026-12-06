@@ -14,7 +14,7 @@ struct TitleDetailView: View {
     var titleName: String {
         return (title.name ?? title.title) ?? ""        //combines both movie and tv names into one variable
     }
-    let viewModel = ViewModel()
+    @State private var viewModel = ViewModel()
     @Environment(\.modelContext) var modelContext
     
     var body: some View {

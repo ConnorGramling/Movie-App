@@ -28,34 +28,45 @@ class ViewModel {
     var heroTitle = Title.previewTitles[0]
     var videoId = ""
     
+    // loads home titles the first time, then reuses them so switching tabs doesn't reload
     func getTitles() async {
-        homeStatus = .fetching
-        if trendingMovies.isEmpty {     // previents page reset, used when data does not change too often
-            
-            do {
-                async let tMovies = dataFetcher.fetchTitles(for: "movie", by: "trending")
-                async let tTV = dataFetcher.fetchTitles(for: "tv", by: "trending")
-                async let tRMovies = dataFetcher.fetchTitles(for: "movie", by: "top_rated")
-                async let tRTV = dataFetcher.fetchTitles(for: "tv", by: "top_rated")
-                
-                trendingMovies = try await tMovies
-                trendingTV = try await tTV
-                topRatedMovies = try await tRMovies
-                topRatedTV = try await tRTV
-                
-                if let title = trendingMovies.randomElement() {
-                    heroTitle = title
-                }
-                homeStatus = .success
-            } catch {
-                print(error)
-                homeStatus = .failed(underlyingError: error)
-            }
+        if trendingMovies.isEmpty {     // prevents page reset, used when data does not change too often
+            homeStatus = .fetching      // only show the spinner when actually fetching, stops flicker
+            await fetchHomeTitles()
         } else {
             homeStatus = .success
         }
     }
-    
+
+    // pull to refresh, gets fresh titles and a new hero title
+    func refreshTitles() async {
+        await fetchHomeTitles()     // no .fetching here, refreshable shows its own spinner and keeps old titles on screen
+    }
+
+    // fetches all 4 home lists at once and picks a random hero title
+    private func fetchHomeTitles() async {
+        do {
+            async let tMovies = dataFetcher.fetchTitles(for: "movie", by: "trending")
+            async let tTV = dataFetcher.fetchTitles(for: "tv", by: "trending")
+            async let tRMovies = dataFetcher.fetchTitles(for: "movie", by: "top_rated")
+            async let tRTV = dataFetcher.fetchTitles(for: "tv", by: "top_rated")
+
+            trendingMovies = try await tMovies
+            trendingTV = try await tTV
+            topRatedMovies = try await tRMovies
+            topRatedTV = try await tRTV
+
+            if let title = trendingMovies.randomElement() {
+                heroTitle = title
+            }
+            homeStatus = .success
+        } catch {
+            print(error)
+            homeStatus = .failed(underlyingError: error)
+        }
+    }
+
+    // fetches the youtube trailer id for a title and updates videoIdStatus
     func getVideoID(for title: String) async {
         videoIdStatus = .fetching
         
@@ -68,6 +79,7 @@ class ViewModel {
         }
     }
     
+    // fetches upcoming movies and updates upcomingStatus
     func getUpcomingMovies() async {
         upcomingStatus = .fetching
         
