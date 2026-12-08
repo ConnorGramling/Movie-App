@@ -11,7 +11,6 @@
 ## Cleanup
 - rename download to save and saved and play button to view
 - rename NetworkError.badURLResponse - it's really a bad HTTP status code
-- search toggle button starts its own Task which can race with the debounced .task(id:) search
 - clean up and organize constants
 - organize files into folders
 

@@ -13,6 +13,7 @@ class SearchViewModel {
     private(set) var searchTitles: [Title] = []
     private let dataFetcher = DataFetcher()
     
+    // searches movies or tv for the text, shows trending when the text is empty
     func getSearchTitles(by media: String, for title: String) async {
         do {
             errorMessage = nil
@@ -22,6 +23,10 @@ class SearchViewModel {
                 searchTitles = try await dataFetcher.fetchTitles(for: media, by: "search", with: title)
             }
         } catch {
+            if error.isCancellation {   // a newer search replaced this one, not a real failure
+                return
+            }
+
             print(error)
             errorMessage = error.localizedDescription
         }

@@ -59,18 +59,13 @@ class ViewModel {
             }
             homeStatus = .success
         } catch {
-            if isCancellation(error) {     // a cancelled load isn't a real failure, keep the titles already on screen
+            if error.isCancellation {     // a cancelled load isn't a real failure, keep the titles already on screen
                 return
             }
 
             print(error)
             homeStatus = .failed(underlyingError: error)
         }
-    }
-
-    // true when a fetch was cancelled (left the screen or refresh restarted) instead of actually failing
-    private func isCancellation(_ error: Error) -> Bool {
-        error is CancellationError || (error as? URLError)?.code == .cancelled
     }
 
     // fetches the youtube trailer id for a title and updates videoIdStatus
@@ -107,7 +102,7 @@ class ViewModel {
             upcomingMovies = try await dataFetcher.fetchTitles(for: "movie", by: "upcoming")
             upcomingStatus = .success
         } catch {
-            if isCancellation(error) {     // a cancelled load isn't a real failure, keep the list already on screen
+            if error.isCancellation {     // a cancelled load isn't a real failure, keep the list already on screen
                 return
             }
 

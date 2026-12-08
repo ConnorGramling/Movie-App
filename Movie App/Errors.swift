@@ -54,3 +54,10 @@ enum DataStoreError: Error, LocalizedError {
         }
     }
 }
+
+extension Error {
+    // true when a fetch was cancelled (left the screen, refresh or search restarted) instead of actually failing
+    var isCancellation: Bool {
+        self is CancellationError || (self as? URLError)?.code == .cancelled
+    }
+}
