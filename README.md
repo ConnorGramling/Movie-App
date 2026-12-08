@@ -2,8 +2,8 @@
 - Change 'YourAPIConfig' to just 'APIConfig'
 
 ## Bugs
-- Scroll up refresh seeing canceled error often usually when refreshing quickly
 - Search bar hidden when first opening search
+- Download complete message stays on when changing pages
 
 ## Error handling to add
 - fetchVideoId returns "" when no trailer found - throw an error or show "No trailer available" instead of a broken player
@@ -18,7 +18,6 @@
 - organize files into folders
 
 ## Future Features
-- Scroll up refresh only on home add to upcoming
 - Add no search result handling
 - change upcoming and download to use navigationpath instead of link
 - scroll up to refresh page

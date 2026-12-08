@@ -79,7 +79,7 @@ struct HomeView: View {
                     await viewModel.getTitles()
                 }
                 .refreshable {
-                    await viewModel.refreshTitles()
+                    await Task { await viewModel.refreshTitles() }.value    // own task so a screen rebuild during refresh can't cancel the network calls
                 }
                 .fadingMessage($downloadMessage, isError: downloadFailed)
                 .navigationDestination(for: Title.self) { title in

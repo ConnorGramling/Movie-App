@@ -51,19 +51,26 @@ class ViewModel {
             async let tRMovies = dataFetcher.fetchTitles(for: "movie", by: "top_rated")
             async let tRTV = dataFetcher.fetchTitles(for: "tv", by: "top_rated")
 
-            trendingMovies = try await tMovies
-            trendingTV = try await tTV
-            topRatedMovies = try await tRMovies
-            topRatedTV = try await tRTV
+            // set all 4 at once after they all finish, so a cancel can't leave some lists updated and some empty
+            (trendingMovies, trendingTV, topRatedMovies, topRatedTV) = try await (tMovies, tTV, tRMovies, tRTV)
 
             if let title = trendingMovies.randomElement() {
                 heroTitle = title
             }
             homeStatus = .success
         } catch {
+            if isCancellation(error) {     // a cancelled load isn't a real failure, keep the titles already on screen
+                return
+            }
+
             print(error)
             homeStatus = .failed(underlyingError: error)
         }
+    }
+
+    // true when a fetch was cancelled (left the screen or refresh restarted) instead of actually failing
+    private func isCancellation(_ error: Error) -> Bool {
+        error is CancellationError || (error as? URLError)?.code == .cancelled
     }
 
     // fetches the youtube trailer id for a title and updates videoIdStatus
@@ -79,14 +86,31 @@ class ViewModel {
         }
     }
     
-    // fetches upcoming movies and updates upcomingStatus
+    // loads upcoming movies the first time, then reuses them so switching tabs doesn't reload
     func getUpcomingMovies() async {
-        upcomingStatus = .fetching
-        
+        if upcomingMovies.isEmpty {
+            upcomingStatus = .fetching      // only show the spinner when actually fetching, stops flicker
+            await fetchUpcomingMovies()
+        } else {
+            upcomingStatus = .success
+        }
+    }
+
+    // pull to refresh for upcoming, keeps the old list on screen while loading
+    func refreshUpcomingMovies() async {
+        await fetchUpcomingMovies()
+    }
+
+    // fetches upcoming movies and updates upcomingStatus
+    private func fetchUpcomingMovies() async {
         do {
             upcomingMovies = try await dataFetcher.fetchTitles(for: "movie", by: "upcoming")
             upcomingStatus = .success
         } catch {
+            if isCancellation(error) {     // a cancelled load isn't a real failure, keep the list already on screen
+                return
+            }
+
             print(error)
             upcomingStatus = .failed(underlyingError: error)
         }
