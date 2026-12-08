@@ -14,7 +14,7 @@ struct DownloadView: View {
     var body: some View {
         NavigationStack {
             if savedTitles.isEmpty {
-                Text("No Downloads")
+                Text(Constants.noDownloadsString)
                     .padding()
                     .font(.title3)
                     .bold()

@@ -40,3 +40,17 @@ enum NetworkError: Error, LocalizedError {
         }
     }
 }
+
+enum DataStoreError: Error, LocalizedError {
+    case saveFailed(underlyingError: Error)
+    case deleteFailed(underlyingError: Error)
+    
+    var errorDescription: String? {
+        switch self {
+            case .saveFailed(underlyingError: let error):
+                return "Failed to download title: \(error.localizedDescription)."
+            case .deleteFailed(underlyingError: let error):
+                return "Failed to delete download: \(error.localizedDescription)."
+        }
+    }
+}

@@ -12,6 +12,7 @@ struct VerticalListView: View {
     var titles: [Title]
     let canDelete: Bool
     @Environment(\.modelContext) var modelContext
+    @State private var deleteErrorMessage: String?
 
     var body: some View {
         List(titles) { title in
@@ -32,13 +33,27 @@ struct VerticalListView: View {
             .swipeActions(edge: .trailing) {
                 if canDelete {
                     Button {
-                        modelContext.delete(title)
+                        deleteTitle(title)
                     } label: {
-                        Image(systemName: "trash")
+                        Image(systemName: Constants.deleteIconString)
                             .tint(.red)
                     }
                 }
             }
+        }
+        .fadingMessage($deleteErrorMessage, isError: true)
+    }
+
+    // deletes a title from downloads and saves right away, shows an error if it fails
+    private func deleteTitle(_ title: Title) {
+        modelContext.delete(title)
+
+        do {
+            try modelContext.save()     // without this the delete could be lost if the app closes before autosave
+        } catch {
+            print(error)
+            modelContext.rollback()     // puts the title back in the list since it wasn't really deleted
+            deleteErrorMessage = DataStoreError.deleteFailed(underlyingError: error).localizedDescription
         }
     }
 }

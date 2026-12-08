@@ -24,6 +24,8 @@ struct Constants {
     static let tvSearchString = "TV Search"
     static let moviePlaceHolderString = "Search for a Movie"
     static let tvPlaceHolderString = "Search for a TV Show"
+    static let downloadedString = "Download Complete"
+    static let noDownloadsString = "No Downloads"
     
     //Icons
     static let homeIconString = "house"
@@ -33,6 +35,7 @@ struct Constants {
     static let tvIconString = "tv"
     static let movieIconString = "movieclapper"
     static let posterFallbackIconString = "film"
+    static let deleteIconString = "trash"
     
     //URLs
     static let testTitleURL =  "https://image.tmdb.org/t/p/w500/iXD2VjzyXmOGJrR0Kt46IUpH3DE.jpg"
@@ -67,6 +70,17 @@ extension Text {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .stroke(.buttonBorder, lineWidth: 5)
             }
+    }
+}
+
+extension Text {
+    // small popup style for success messages, same shape as errorMessage
+    func toastMessage() -> some View {
+        self
+            .bold()
+            .padding()
+            .background(.ultraThinMaterial)
+            .clipShape(.rect(cornerRadius: 10))
     }
 }
 

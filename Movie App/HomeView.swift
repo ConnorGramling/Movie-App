@@ -13,6 +13,8 @@ struct HomeView: View {
     @State private var viewModel = ViewModel()
     @State private var titleDetailPath = NavigationPath()
     @Environment(\.modelContext) var modelContext
+    @State private var downloadMessage: String?
+    @State private var downloadFailed = false
     
     var body: some View {
         NavigationStack(path: $titleDetailPath) {
@@ -45,8 +47,7 @@ struct HomeView: View {
                                 }
                                 
                                 Button {
-                                    modelContext.insert(viewModel.heroTitle)
-                                    try? modelContext.save()
+                                    downloadTitle(viewModel.heroTitle)
                                 } label: {
                                     Text(Constants.downloadString)
                                         .ghostButton()
@@ -80,10 +81,27 @@ struct HomeView: View {
                 .refreshable {
                     await viewModel.refreshTitles()
                 }
+                .fadingMessage($downloadMessage, isError: downloadFailed)
                 .navigationDestination(for: Title.self) { title in
                     TitleDetailView(title: title)
                 }
             }
+        }
+    }
+
+    // saves a title to downloads and shows a message saying if it worked
+    private func downloadTitle(_ title: Title) {
+        modelContext.insert(title)
+
+        do {
+            try modelContext.save()
+            downloadFailed = false
+            downloadMessage = Constants.downloadedString
+        } catch {
+            print(error)
+            modelContext.rollback()     // removes the unsaved insert so it doesn't show up in downloads anyway
+            downloadFailed = true
+            downloadMessage = DataStoreError.saveFailed(underlyingError: error).localizedDescription
         }
     }
 }
