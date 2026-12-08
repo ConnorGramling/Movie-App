@@ -38,6 +38,9 @@ struct FadingMessage: ViewModifier {
 
                 message = nil
             }
+            .onDisappear {
+                message = nil   // leaving the screen cancels the timer above, so clear it here or it shows again when coming back
+            }
     }
 }
 

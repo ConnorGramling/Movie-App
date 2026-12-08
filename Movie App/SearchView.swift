@@ -50,7 +50,9 @@ struct SearchView: View {
                     }
                 }
             }
-            .searchable(text: $searchText, prompt: searchByMovies ? Constants.moviePlaceHolderString : Constants.tvPlaceHolderString)
+            .searchable(text: $searchText,
+                        placement: .navigationBarDrawer(displayMode: .always),     // always show the bar, default can hide it under the title
+                        prompt: searchByMovies ? Constants.moviePlaceHolderString : Constants.tvPlaceHolderString)
             .task(id: searchText) {
                 try? await Task.sleep(for: .milliseconds(500)) // causes search to wait so no running immediatly after every keystroke
                 

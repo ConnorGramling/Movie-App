@@ -2,8 +2,6 @@
 - Change 'YourAPIConfig' to just 'APIConfig'
 
 ## Bugs
-- Search bar hidden when first opening search
-- Download complete message stays on when changing pages
 
 ## Error handling to add
 - fetchVideoId returns "" when no trailer found - throw an error or show "No trailer available" instead of a broken player
@@ -23,5 +21,6 @@
 - scroll up to refresh page
 - ai movie recommendation
 - Style updates
+- Change search tv/movie switch icon into a pill switch in center header
 - App icon
 - Downloaded movies change button to say downloaded
