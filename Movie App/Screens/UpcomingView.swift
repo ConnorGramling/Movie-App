@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct UpcomingView: View {
-    @State private var viewModel = ViewModel()
+    @State private var viewModel = UpcomingViewModel()
     
     var body: some View {
         NavigationStack {

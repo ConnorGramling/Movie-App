@@ -1,5 +1,7 @@
 # Movie-App
-- Change 'YourAPIConfig' to just 'APIConfig'
+
+## Setup Instructions
+- Change 'YourAPIConfig' to just 'APIConfig' (in `Movie App/Networking/`)
 
 ## Bugs
 
@@ -12,7 +14,6 @@
 - rename download to save and saved and play button to view
 - rename NetworkError.badURLResponse - it's really a bad HTTP status code
 - clean up and organize constants
-- organize files into folders
 
 ## Future Features
 - Add no search result handling

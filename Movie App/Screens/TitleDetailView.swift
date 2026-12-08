@@ -13,7 +13,7 @@ struct TitleDetailView: View {
     var titleName: String {
         return (title.name ?? title.title) ?? ""        //combines both movie and tv names into one variable
     }
-    @State private var viewModel = ViewModel()
+    @State private var viewModel = TitleDetailViewModel()
     @Environment(\.modelContext) var modelContext
     @State private var downloadMessage: String?
     @State private var downloadFailed = false

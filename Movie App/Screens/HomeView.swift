@@ -10,7 +10,7 @@ import SwiftData
 
 struct HomeView: View {
     
-    @State private var viewModel = ViewModel()
+    @State private var viewModel = HomeViewModel()
     @State private var titleDetailPath = NavigationPath()
     @Environment(\.modelContext) var modelContext
     @State private var downloadMessage: String?
