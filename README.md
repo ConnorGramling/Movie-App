@@ -12,8 +12,6 @@
 
 ## Cleanup
 - rename download to save and saved and play button to view
-- rename NetworkError.badURLResponse - it's really a bad HTTP status code
-- clean up and organize constants
 
 ## Future Features
 - Add no search result handling

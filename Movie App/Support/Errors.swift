@@ -25,14 +25,14 @@ enum APIConfigError: Error, LocalizedError {
 }
 
 enum NetworkError: Error, LocalizedError {
-    case badURLResponse(underlyingError: Error)
+    case badStatusCode(statusCode: Int)     // server answered but not with 200 OK
     case missingConfig
     case urlBuildFailed
     
     var errorDescription: String? {
         switch self {
-            case .badURLResponse(underlyingError: let error):
-                return "Failed to parse URL response: \(error.localizedDescription)."
+            case .badStatusCode(statusCode: let statusCode):
+                return "Server returned an error (code \(statusCode))."
             case .missingConfig:
                 return "Missing API Configuration."
             case .urlBuildFailed:

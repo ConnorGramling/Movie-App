@@ -31,8 +31,17 @@ struct DataFetcher {
             type: TMDBAPIObject.self
         ).results
 
-        Constants.addPosterPath(to: &titles)
+        addPosterPath(to: &titles)
         return titles
+    }
+
+    // tmdb only sends the end of the poster path, this adds the start so it's a full image url
+    private func addPosterPath(to titles: inout [Title]) {
+        for index in titles.indices {   //gives index for all titles in array
+            if let path = titles[index].posterPath {
+                titles[index].posterPath = Constants.posterURLStart + path
+            }
+        }
     }
 
     //https://www.googleapis.com/youtube/v3/search?q=Breaking%20Bad%20trailer&key=APIKEY
@@ -81,14 +90,8 @@ struct DataFetcher {
         guard let response = urlResponse as? HTTPURLResponse,
             response.statusCode == 200
         else {  //check if valid url and success(200)
-            throw NetworkError.badURLResponse(
-                underlyingError: NSError(
-                    domain: "DataFetcher",
-                    code: (urlResponse as? HTTPURLResponse)?.statusCode ?? -1,  //if no code found default -1
-                    userInfo: [
-                        NSLocalizedDescriptionKey: "Invalid HTTP Response"
-                    ]
-                )
+            throw NetworkError.badStatusCode(
+                statusCode: (urlResponse as? HTTPURLResponse)?.statusCode ?? -1  //if no code found default -1
             )
         }
 

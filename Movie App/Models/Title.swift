@@ -45,11 +45,16 @@ class Title: Decodable, Identifiable, Hashable {
         posterPath = try container.decodeIfPresent(String.self, forKey: .posterPath)
     }
     
+    // sample poster urls, only used by previewTitles
+    private static let previewPosterURL1 = "https://image.tmdb.org/t/p/w500/iXD2VjzyXmOGJrR0Kt46IUpH3DE.jpg"
+    private static let previewPosterURL2 = "https://image.tmdb.org/t/p/w500/bvYjhsbxOBwpm8xLE5BhdA3a8CZ.jpg"
+    private static let previewPosterURL3 = "https://image.tmdb.org/t/p/w500/wFSpyMsp7H0ttERbxY7Trlv8xry.jpg"
+
     // for testing
     static var previewTitles = [
-        Title(id: 1, title: "Monsters Inc", name: "Monsters Inc", overview: "A movie about Monsters Inc", posterPath: Constants.testTitleURL),
-        Title(id: 2, title: "Pulp Fiction", name: "Pulp Fiction", overview: "A movie about Pulp Fiction", posterPath: Constants.testTitleURL2),
-        Title(id: 3, title: "Movie movie", name: "Movie movie", overview: "A movie about Movies", posterPath: Constants.testTitleURL3),
+        Title(id: 1, title: "Monsters Inc", name: "Monsters Inc", overview: "A movie about Monsters Inc", posterPath: previewPosterURL1),
+        Title(id: 2, title: "Pulp Fiction", name: "Pulp Fiction", overview: "A movie about Pulp Fiction", posterPath: previewPosterURL2),
+        Title(id: 3, title: "Movie movie", name: "Movie movie", overview: "A movie about Movies", posterPath: previewPosterURL3),
         Title(id: 4, title: "No Poster", name: "No Poster", overview: "A movie with no poster", posterPath: nil)  // shows the fallback image in previews
     ]
 }
