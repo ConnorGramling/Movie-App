@@ -32,6 +32,9 @@ struct Constants {
     static let downloadedString = "Download Complete"
     static let noDownloadsString = "No Downloads"
 
+    // Trailer strings
+    static let trailerUnavailableString = "No trailer available"
+
     // Icons (SF Symbols)
     static let homeIconString = "house"
     static let upcomingIconString = "play.circle"
@@ -46,10 +49,17 @@ struct Constants {
     static let posterURLStart = "https://image.tmdb.org/t/p/w500"
 }
 
-// YouTube search URL pieces
-enum YoutubeURLStrings: String {
-    case trailer = "trailer"
-    case queryShorten = "q"
-    case space = " "
-    case key = "key"
+// TMDB video values used to pick the trailer
+enum TMDBVideoStrings: String {
+    case youtube = "YouTube"
+    case trailer = "Trailer"
+    case teaser = "Teaser"
 }
+
+// YouTube search URL pieces, unused since trailers come from TMDB, kept for reference
+//enum YoutubeURLStrings: String {
+//    case trailer = "trailer"
+//    case queryShorten = "q"
+//    case space = " "
+//    case key = "key"
+//}

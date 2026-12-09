@@ -10,8 +10,8 @@ import Foundation
 struct DataFetcher {
     let tmdbBaseURL = APIConfig.shared?.tmdbBaseURL
     let tmdbAPIKey = APIConfig.shared?.tmdbAPIKey  // ? optional stops definition if nil after shared
-    let youtubeSearchURL = APIConfig.shared?.youtubeSearchURL
-    let youtubeAPIKey = APIConfig.shared?.youtubeAPIKey
+//    let youtubeSearchURL = APIConfig.shared?.youtubeSearchURL    // only used by the old youtube search fetchVideoId
+//    let youtubeAPIKey = APIConfig.shared?.youtubeAPIKey
 
     //https://api.themoviedb.org/3/trending/movie/day?api_key=MY_API_KEY
     //https://api.themoviedb.org/3/movie/top_rated?api_key=MY_API_KEY
@@ -48,43 +48,73 @@ struct DataFetcher {
         }
     }
 
-    //https://www.googleapis.com/youtube/v3/search?q=Breaking%20Bad%20trailer&key=APIKEY
-    func fetchVideoId(for title: String) async throws -> String {
-        guard let baseSearchURL = youtubeSearchURL else {
-            throw NetworkError.missingConfig
-        }
-
-        guard let searchAPIKey = youtubeAPIKey else {
-            throw NetworkError.missingConfig
-        }
-
-        let trailerSearch =
-            title + YoutubeURLStrings.space.rawValue
-            + YoutubeURLStrings.trailer.rawValue  // enum instead of hardcoding
-
-        guard
-            let fetchVideoURL = URL(string: baseSearchURL)?.appending(
-                queryItems: [
-                    URLQueryItem(
-                        name: YoutubeURLStrings.queryShorten.rawValue,
-                        value: trailerSearch
-                    ),
-                    URLQueryItem(
-                        name: YoutubeURLStrings.key.rawValue,
-                        value: searchAPIKey
-                    ),
-                ])
-        else {
+    //https://api.themoviedb.org/3/movie/550/videos?api_key=MY_API_KEY
+    // gets the youtube id of the title's trailer from tmdb, official trailer first, then any trailer, then a teaser
+    func fetchVideoId(for title: Title) async throws -> String {
+        guard let media = title.mediaType,
+              let id = title.id else {
             throw NetworkError.urlBuildFailed
         }
 
-        //print(fetchVideoURL)
+        let videosURL = try buildURL(media: media, type: "videos", titleId: id)
 
-        return try await fetchAndDecode(
-            url: fetchVideoURL,
-            type: YoutubeSearchResponse.self
-        ).items?.first?.id?.videoId ?? ""
+        guard let videosURL = videosURL else {
+            throw NetworkError.urlBuildFailed
+        }
+
+        let youtubeVideos = try await fetchAndDecode(
+            url: videosURL,
+            type: TMDBVideoResponse.self
+        ).results.filter { $0.site == TMDBVideoStrings.youtube.rawValue }
+
+        let trailers = youtubeVideos.filter { $0.type == TMDBVideoStrings.trailer.rawValue }
+        let teasers = youtubeVideos.filter { $0.type == TMDBVideoStrings.teaser.rawValue }
+        let bestVideo = trailers.first { $0.official == true } ?? trailers.first ?? teasers.first
+
+        guard let videoId = bestVideo?.key else {
+            throw NetworkError.noTrailerFound
+        }
+        return videoId
     }
+
+    // OLD youtube search version, replaced by tmdb videos above (wrong trailers + ~100 searches/day quota), kept for reference
+//    //https://www.googleapis.com/youtube/v3/search?q=Breaking%20Bad%20trailer&key=APIKEY
+//    func fetchVideoId(for title: String) async throws -> String {
+//        guard let baseSearchURL = youtubeSearchURL else {
+//            throw NetworkError.missingConfig
+//        }
+
+//        guard let searchAPIKey = youtubeAPIKey else {
+//            throw NetworkError.missingConfig
+//        }
+
+//        let trailerSearch =
+//            title + YoutubeURLStrings.space.rawValue
+//            + YoutubeURLStrings.trailer.rawValue  // enum instead of hardcoding
+
+//        guard
+//            let fetchVideoURL = URL(string: baseSearchURL)?.appending(
+//                queryItems: [
+//                    URLQueryItem(
+//                        name: YoutubeURLStrings.queryShorten.rawValue,
+//                        value: trailerSearch
+//                    ),
+//                    URLQueryItem(
+//                        name: YoutubeURLStrings.key.rawValue,
+//                        value: searchAPIKey
+//                    ),
+//                ])
+//        else {
+//            throw NetworkError.urlBuildFailed
+//        }
+
+//        //print(fetchVideoURL)
+
+//        return try await fetchAndDecode(
+//            url: fetchVideoURL,
+//            type: YoutubeSearchResponse.self
+//        ).items?.first?.id?.videoId ?? ""
+//    }
 
     // generic helper function for decoding urls
     func fetchAndDecode<T: Decodable>(url: URL, type: T.Type) async throws -> T
@@ -105,7 +135,7 @@ struct DataFetcher {
     }
 
     // helper function change depending on what is needed from MovieAPI (ex: trending, top rated,...)
-    private func buildURL(media: String, type: String, searchPhrase:String? = nil) throws -> URL? {
+    private func buildURL(media: String, type: String, searchPhrase:String? = nil, titleId: Int? = nil) throws -> URL? {
         guard let baseURL = tmdbBaseURL else {
             throw NetworkError.missingConfig
         }
@@ -122,6 +152,11 @@ struct DataFetcher {
             path = "3/\(media)/\(type)"
         case "search":
             path = "3/\(type)/\(media)"
+        case "videos":
+            guard let titleId else {
+                throw NetworkError.urlBuildFailed
+            }
+            path = "3/\(media)/\(titleId)/\(type)"
         default:
             throw NetworkError.urlBuildFailed
         }

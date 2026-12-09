@@ -19,50 +19,49 @@ struct TitleDetailView: View {
     @State private var downloadFailed = false
 
     var body: some View {
-        GeometryReader { geometry in
-            switch viewModel.videoIdStatus {
-            case .notStarted:
-                EmptyView()
-            case .fetching:
-                ProgressView()
-                    .frame(width: geometry.size.width, height: geometry.size.height)
-            case .success:
-                ScrollView {
-                    LazyVStack(alignment: .leading) {
-                        YoutubePlayer(videoId: viewModel.videoId)
-                            .aspectRatio(1.3, contentMode: .fit)
-                        
-                        Text(titleName)
-                            .bold()
-                            .font(.title2)
-                            .padding(5)
-                        
-                        Text(title.overview ?? "")
-                            .padding(5)
-                        
-                        HStack {
-                            Spacer()
-                            
-                            Button {
-                                downloadTitle()
-                            } label: {
-                                Text(Constants.downloadString)
-                                    .ghostButton()
-                            }
-                            
-                            Spacer()
+        ScrollView {
+            LazyVStack(alignment: .leading) {
+                Color.clear     // keeps the player's space the same while loading or when there's no trailer
+                    .aspectRatio(1.3, contentMode: .fit)
+                    .overlay {
+                        switch viewModel.videoIdStatus {
+                        case .notStarted:
+                            EmptyView()
+                        case .fetching:
+                            ProgressView()
+                        case .success:
+                            YoutubePlayer(videoId: viewModel.videoId)
+                        case .failed(let underlyingError):
+                            Text(underlyingError.localizedDescription)
+                                .errorMessage()
                         }
                     }
+                
+                Text(titleName)
+                    .bold()
+                    .font(.title2)
+                    .padding(5)
+                
+                Text(title.overview ?? "")
+                    .padding(5)
+                
+                HStack {
+                    Spacer()
+                    
+                    Button {
+                        downloadTitle()
+                    } label: {
+                        Text(Constants.downloadString)
+                            .ghostButton()
+                    }
+                    
+                    Spacer()
                 }
-            case .failed(let underlyingError):
-                Text(underlyingError.localizedDescription)
-                    .errorMessage()
-                    .frame(width: geometry.size.width, height: geometry.size.height)
             }
         }
         .fadingMessage($downloadMessage, isError: downloadFailed)
         .task {
-            await viewModel.getVideoID(for: titleName)
+            await viewModel.getVideoID(for: title)
         }
     }
 

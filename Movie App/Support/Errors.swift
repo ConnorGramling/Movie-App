@@ -28,7 +28,8 @@ enum NetworkError: Error, LocalizedError {
     case badStatusCode(statusCode: Int)     // server answered but not with 200 OK
     case missingConfig
     case urlBuildFailed
-    
+    case noTrailerFound     // tmdb has no youtube trailer or teaser for the title
+
     var errorDescription: String? {
         switch self {
             case .badStatusCode(statusCode: let statusCode):
@@ -37,6 +38,8 @@ enum NetworkError: Error, LocalizedError {
                 return "Missing API Configuration."
             case .urlBuildFailed:
                 return "Failed to build URL."
+            case .noTrailerFound:
+                return "No trailer available."
         }
     }
 }

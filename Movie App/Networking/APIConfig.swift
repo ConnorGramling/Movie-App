@@ -11,8 +11,8 @@ struct APIConfig: Decodable {
     let tmdbBaseURL: String
     let tmdbAPIKey: String
     let youtubeBaseURL: String
-    let youtubeAPIKey : String
-    let youtubeSearchURL : String
+//    let youtubeAPIKey : String      // only used by the old youtube search, extra keys in the json are just ignored
+//    let youtubeSearchURL : String
     
     static let shared: APIConfig? = {           //static property
         do {

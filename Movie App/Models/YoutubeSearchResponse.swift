@@ -7,14 +7,16 @@
 
 import Foundation
 
-struct YoutubeSearchResponse: Codable {
-    let items: [ItemProperties]?
-}
+// unused since trailers come from TMDB (TMDBVideoResponse), kept for reference with the old youtube search in DataFetcher
 
-struct ItemProperties: Codable {
-    let id: IdProperties?
-}
+//struct YoutubeSearchResponse: Codable {
+//    let items: [ItemProperties]?
+//}
 
-struct IdProperties: Codable {
-    let videoId: String?
-}
+//struct ItemProperties: Codable {
+//    let id: IdProperties?
+//}
+
+//struct IdProperties: Codable {
+//    let videoId: String?
+//}

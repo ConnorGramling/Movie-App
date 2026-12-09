@@ -6,9 +6,7 @@
 ## Bugs
 
 ## Error handling to add
-- fetchVideoId returns "" when no trailer found - throw an error or show "No trailer available" instead of a broken player
 - SearchView error text should use .errorMessage() instead of custom red styling
-- YoutubePlayer guard returns silently when config or bundle id is missing - show something to the user
 
 ## Cleanup
 - rename download to save and saved and play button to view

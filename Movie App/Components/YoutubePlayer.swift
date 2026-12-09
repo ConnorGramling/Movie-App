@@ -21,12 +21,25 @@ struct YoutubePlayer: UIViewRepresentable {
     func updateUIView(_ uiView: WKWebView, context: Context) {
         guard let baseURLString = youtubeBaseURL,
               let baseURL = URL(string: baseURLString),
-              let bundleID = Bundle.main.bundleIdentifier else { return }
+              let bundleID = Bundle.main.bundleIdentifier else {
+            showMessage(Constants.trailerUnavailableString, in: uiView)    // config missing, say so instead of a blank player
+            return
+        }
         
         let fullURL = baseURL.appending(path: videoId)
         var request = URLRequest(url: fullURL)
         request.setValue("https://" + bundleID.lowercased(), forHTTPHeaderField: "Referer")
         uiView.load(request)
+    }
+    
+    // shows a plain centered message in the web view when the trailer can't load
+    private func showMessage(_ message: String, in webView: WKWebView) {
+        let html = """
+            <html><body style="display:flex;align-items:center;justify-content:center;height:100%;margin:0;font-family:-apple-system;font-size:40px;color:red;text-align:center;">
+            \(message)
+            </body></html>
+            """
+        webView.loadHTMLString(html, baseURL: nil)
     }
 }
 

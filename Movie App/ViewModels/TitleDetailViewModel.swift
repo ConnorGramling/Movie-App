@@ -13,8 +13,8 @@ class TitleDetailViewModel {
     private(set) var videoId = ""
     private let dataFetcher = DataFetcher()
 
-    // fetches the youtube trailer id for a title and updates videoIdStatus
-    func getVideoID(for title: String) async {
+    // fetches the title's youtube trailer id from tmdb and updates videoIdStatus
+    func getVideoID(for title: Title) async {
         videoIdStatus = .fetching
 
         do {
