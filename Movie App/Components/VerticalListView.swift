@@ -44,7 +44,7 @@ struct VerticalListView: View {
         .fadingMessage($deleteErrorMessage, isError: true)
     }
 
-    // deletes a title from downloads and saves right away, shows an error if it fails
+    // deletes a title from saved titles and saves right away, shows an error if it fails
     private func deleteTitle(_ title: Title) {
         modelContext.delete(title)
 

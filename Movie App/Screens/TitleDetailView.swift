@@ -15,8 +15,12 @@ struct TitleDetailView: View {
     }
     @State private var viewModel = TitleDetailViewModel()
     @Environment(\.modelContext) var modelContext
-    @State private var downloadMessage: String?
-    @State private var downloadFailed = false
+    @Query private var savedTitles: [Title]
+    @State private var saveMessage: String?
+    @State private var saveFailed = false
+    var isSaved: Bool {
+        title.isSaved(in: savedTitles)
+    }
 
     var body: some View {
         ScrollView {
@@ -49,37 +53,39 @@ struct TitleDetailView: View {
                     Spacer()
                     
                     Button {
-                        downloadTitle()
+                        saveTitle()
                     } label: {
-                        Text(Constants.downloadString)
+                        Text(isSaved ? Constants.savedString : Constants.saveString)
                             .ghostButton()
+                            .opacity(isSaved ? 0.5 : 1)     // ghostButton colors don't grey out on their own when disabled
                     }
+                    .disabled(isSaved)
                     
                     Spacer()
                 }
             }
         }
-        .fadingMessage($downloadMessage, isError: downloadFailed)
+        .fadingMessage($saveMessage, isError: saveFailed)
         .task {
             await viewModel.getVideoID(for: title)
         }
     }
 
-    // saves this title to downloads and shows a message saying if it worked, stays on screen so the message can be seen
-    private func downloadTitle() {
+    // saves this title and shows a message saying if it worked, stays on screen so the message can be seen
+    private func saveTitle() {
         let saveTitle = title
                saveTitle.title = titleName
                modelContext.insert(saveTitle)
 
         do {
             try modelContext.save()
-            downloadFailed = false
-            downloadMessage = Constants.downloadedString
+            saveFailed = false
+            saveMessage = Constants.savedString
         } catch {
             print(error)
-            modelContext.rollback()     // removes the unsaved insert so it doesn't show up in downloads anyway
-            downloadFailed = true
-            downloadMessage = DataStoreError.saveFailed(underlyingError: error).localizedDescription
+            modelContext.rollback()     // removes the unsaved insert so it doesn't show up in saved anyway
+            saveFailed = true
+            saveMessage = DataStoreError.saveFailed(underlyingError: error).localizedDescription
         }
     }
 }

@@ -50,6 +50,11 @@ class Title: Decodable, Identifiable, Hashable {
         mediaType = nil     // not in the json, DataFetcher fills it in
     }
     
+    // true if this title is in the saved list, matches id + media type since a movie and a tv show can share an id
+    func isSaved(in savedTitles: [Title]) -> Bool {
+        savedTitles.contains { $0.id == id && $0.mediaType == mediaType }
+    }
+    
     // sample poster urls, only used by previewTitles
     private static let previewPosterURL1 = "https://image.tmdb.org/t/p/w500/iXD2VjzyXmOGJrR0Kt46IUpH3DE.jpg"
     private static let previewPosterURL2 = "https://image.tmdb.org/t/p/w500/bvYjhsbxOBwpm8xLE5BhdA3a8CZ.jpg"

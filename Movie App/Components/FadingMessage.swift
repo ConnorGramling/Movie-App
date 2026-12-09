@@ -52,7 +52,7 @@ extension View {
 }
 
 #Preview {
-    @Previewable @State var message: String? = Constants.downloadedString
+    @Previewable @State var message: String? = Constants.savedString
 
     Text(Title.previewTitles[0].title ?? "")
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -8,13 +8,13 @@
 import SwiftUI
 import SwiftData
 
-struct DownloadView: View {
+struct SavedView: View {
     @Query(sort: \Title.title) var savedTitles: [Title]
     
     var body: some View {
         NavigationStack {
             if savedTitles.isEmpty {
-                Text(Constants.noDownloadsString)
+                Text(Constants.noSavedTitlesString)
                     .padding()
                     .font(.title3)
                     .bold()
@@ -26,5 +26,5 @@ struct DownloadView: View {
 }
 
 #Preview {
-    DownloadView()
+    SavedView()
 }

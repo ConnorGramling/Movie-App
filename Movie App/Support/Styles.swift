@@ -8,7 +8,7 @@
 import SwiftUI
 
 extension Text {
-    // outlined rounded button used for Play and Download
+    // outlined rounded button used for View and Save
     func ghostButton() -> some View {
         self
             .frame(width: 100, height: 50)

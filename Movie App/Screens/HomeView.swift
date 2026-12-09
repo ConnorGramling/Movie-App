@@ -13,8 +13,9 @@ struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @State private var titleDetailPath = NavigationPath()
     @Environment(\.modelContext) var modelContext
-    @State private var downloadMessage: String?
-    @State private var downloadFailed = false
+    @Query private var savedTitles: [Title]
+    @State private var saveMessage: String?
+    @State private var saveFailed = false
     
     var body: some View {
         NavigationStack(path: $titleDetailPath) {
@@ -43,16 +44,19 @@ struct HomeView: View {
                                     Button {
                                         titleDetailPath.append(heroTitle)
                                     } label: {
-                                        Text(Constants.playString)
+                                        Text(Constants.viewString)
                                             .ghostButton()
                                     }
 
+                                    let heroIsSaved = heroTitle.isSaved(in: savedTitles)
                                     Button {
-                                        downloadTitle(heroTitle)
+                                        saveTitle(heroTitle)
                                     } label: {
-                                        Text(Constants.downloadString)
+                                        Text(heroIsSaved ? Constants.savedString : Constants.saveString)
                                             .ghostButton()
+                                            .opacity(heroIsSaved ? 0.5 : 1)     // ghostButton colors don't grey out on their own when disabled
                                     }
+                                    .disabled(heroIsSaved)
                                 }
                             }
                             
@@ -83,7 +87,7 @@ struct HomeView: View {
                 .refreshable {
                     await Task { await viewModel.refreshTitles() }.value    // own task so a screen rebuild during refresh can't cancel the network calls
                 }
-                .fadingMessage($downloadMessage, isError: downloadFailed)
+                .fadingMessage($saveMessage, isError: saveFailed)
                 .navigationDestination(for: Title.self) { title in
                     TitleDetailView(title: title)
                 }
@@ -91,19 +95,19 @@ struct HomeView: View {
         }
     }
 
-    // saves a title to downloads and shows a message saying if it worked
-    private func downloadTitle(_ title: Title) {
+    // saves a title and shows a message saying if it worked
+    private func saveTitle(_ title: Title) {
         modelContext.insert(title)
 
         do {
             try modelContext.save()
-            downloadFailed = false
-            downloadMessage = Constants.downloadedString
+            saveFailed = false
+            saveMessage = Constants.savedString
         } catch {
             print(error)
-            modelContext.rollback()     // removes the unsaved insert so it doesn't show up in downloads anyway
-            downloadFailed = true
-            downloadMessage = DataStoreError.saveFailed(underlyingError: error).localizedDescription
+            modelContext.rollback()     // removes the unsaved insert so it doesn't show up in saved anyway
+            saveFailed = true
+            saveMessage = DataStoreError.saveFailed(underlyingError: error).localizedDescription
         }
     }
 }

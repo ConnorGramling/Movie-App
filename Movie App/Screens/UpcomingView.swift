@@ -21,7 +21,7 @@ struct UpcomingView: View {
                         .frame(width: geo.size.width, height: geo.size.height)
                 case .success:
                     VerticalListView(titles: viewModel.upcomingMovies, canDelete: false)
-                        .refreshable {  // added here not in VerticalListView so the download tab doesn't get it
+                        .refreshable {  // added here not in VerticalListView so the saved tab doesn't get it
                             await Task { await viewModel.refreshUpcomingMovies() }.value    // own task so a screen rebuild during refresh can't cancel the network call
                         }
                 case .failed(let underlyingError):

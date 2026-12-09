@@ -13,8 +13,9 @@ struct Constants {
     static let homeString = "Home"
     static let upcomingString = "Upcoming"
     static let searchString = "Search"
-    static let downloadString = "Download"
-    static let playString = "Play"
+    static let saveString = "Save"
+    static let savedTabString = "Saved"
+    static let viewString = "View"
 
     // Home section headers
     static let trendingMovieString = "Trending Movies"
@@ -28,9 +29,9 @@ struct Constants {
     static let moviePlaceHolderString = "Search for a Movie"
     static let tvPlaceHolderString = "Search for a TV Show"
 
-    // Download strings
-    static let downloadedString = "Download Complete"
-    static let noDownloadsString = "No Downloads"
+    // Save strings
+    static let savedString = "Saved"     // popup after saving and the button once a title is saved
+    static let noSavedTitlesString = "No Saved Titles"
 
     // Trailer strings
     static let trailerUnavailableString = "No trailer available"
@@ -39,7 +40,7 @@ struct Constants {
     static let homeIconString = "house"
     static let upcomingIconString = "play.circle"
     static let searchIconString = "magnifyingglass"
-    static let downloadIconString = "arrow.down.to.line"
+    static let savedIconString = "bookmark"
     static let tvIconString = "tv"
     static let movieIconString = "movieclapper"
     static let posterFallbackIconString = "film"

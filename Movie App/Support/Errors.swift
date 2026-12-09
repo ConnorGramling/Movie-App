@@ -51,9 +51,9 @@ enum DataStoreError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
             case .saveFailed(underlyingError: let error):
-                return "Failed to download title: \(error.localizedDescription)."
+                return "Failed to save title: \(error.localizedDescription)."
             case .deleteFailed(underlyingError: let error):
-                return "Failed to delete download: \(error.localizedDescription)."
+                return "Failed to remove saved title: \(error.localizedDescription)."
         }
     }
 }
