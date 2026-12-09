@@ -32,6 +32,10 @@ struct DataFetcher {
         ).results
 
         addPosterPath(to: &titles)
+
+        for title in titles {   // tmdb only includes media_type on some lists, so set it from what was asked for
+            title.mediaType = media
+        }
         return titles
     }
 

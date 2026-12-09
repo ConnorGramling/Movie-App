@@ -28,29 +28,31 @@ struct HomeView: View {
                             .frame(width: geo.size.width, height: geo.size.height)
                     case .success:
                         LazyVStack {
-                            PosterImage(posterPath: viewModel.heroTitle.posterPath)
-                                .overlay {
-                                    LinearGradient(
-                                        stops: [Gradient.Stop(color: .clear, location: 0.8),
-                                                Gradient.Stop(color: .gradient, location: 1)],
-                                        startPoint: .top,
-                                        endPoint: .bottom)
-                                }
-                                .frame(width: geo.size.width, height: geo.size.height * 0.85)
-                            
-                            HStack {
-                                Button {
-                                    titleDetailPath.append(viewModel.heroTitle)
-                                } label: {
-                                    Text(Constants.playString)
-                                        .ghostButton()
-                                }
-                                
-                                Button {
-                                    downloadTitle(viewModel.heroTitle)
-                                } label: {
-                                    Text(Constants.downloadString)
-                                        .ghostButton()
+                            if let heroTitle = viewModel.heroTitle {   // only show the hero once there's a real title for it
+                                PosterImage(posterPath: heroTitle.posterPath)
+                                    .overlay {
+                                        LinearGradient(
+                                            stops: [Gradient.Stop(color: .clear, location: 0.8),
+                                                    Gradient.Stop(color: .gradient, location: 1)],
+                                            startPoint: .top,
+                                            endPoint: .bottom)
+                                    }
+                                    .frame(width: geo.size.width, height: geo.size.height * 0.85)
+
+                                HStack {
+                                    Button {
+                                        titleDetailPath.append(heroTitle)
+                                    } label: {
+                                        Text(Constants.playString)
+                                            .ghostButton()
+                                    }
+
+                                    Button {
+                                        downloadTitle(heroTitle)
+                                    } label: {
+                                        Text(Constants.downloadString)
+                                            .ghostButton()
+                                    }
                                 }
                             }
                             

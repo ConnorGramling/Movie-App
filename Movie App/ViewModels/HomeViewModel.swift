@@ -14,7 +14,7 @@ class HomeViewModel {
     private(set) var trendingTV: [Title] = []
     private(set) var topRatedMovies: [Title] = []
     private(set) var topRatedTV: [Title] = []
-    private(set) var heroTitle = Title.previewTitles[0]
+    private(set) var heroTitle: Title?     // nil until trending movies load, home hides the hero section until then
     private let dataFetcher = DataFetcher()
 
     // loads home titles the first time, then reuses them so switching tabs doesn't reload

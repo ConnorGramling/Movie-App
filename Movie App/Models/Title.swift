@@ -13,19 +13,23 @@ struct TMDBAPIObject: Decodable {
 
 @Model  // marks the class as storable
 class Title: Decodable, Identifiable, Hashable {
+    #Unique<Title>([\.id, \.mediaType])     // a movie and a tv show can share an id, so unique means id + type together
+
     // ? marks unfilled properties as nil - missing data
-    @Attribute(.unique) var id: Int? // makes sure each id saved is unique
+    var id: Int?
     var title: String?  // for movies
     var name: String?   // for tv
     var overview: String?
     var posterPath: String?
-    
-    init(id: Int? = nil, title: String? = nil, name: String? = nil, overview: String? = nil, posterPath: String? = nil) {
+    var mediaType: String?  // "movie" or "tv", set by DataFetcher since most tmdb lists don't include it
+
+    init(id: Int? = nil, title: String? = nil, name: String? = nil, overview: String? = nil, posterPath: String? = nil, mediaType: String? = nil) {
          self.id = id
         self.title = title
         self.name = name
         self.overview = overview
         self.posterPath = posterPath
+        self.mediaType = mediaType
     }
     
     enum CodingKeys: CodingKey {
@@ -43,6 +47,7 @@ class Title: Decodable, Identifiable, Hashable {
         name = try container.decodeIfPresent(String.self, forKey: .name)
         overview = try container.decodeIfPresent(String.self, forKey: .overview)
         posterPath = try container.decodeIfPresent(String.self, forKey: .posterPath)
+        mediaType = nil     // not in the json, DataFetcher fills it in
     }
     
     // sample poster urls, only used by previewTitles
@@ -52,9 +57,9 @@ class Title: Decodable, Identifiable, Hashable {
 
     // for testing
     static var previewTitles = [
-        Title(id: 1, title: "Monsters Inc", name: "Monsters Inc", overview: "A movie about Monsters Inc", posterPath: previewPosterURL1),
-        Title(id: 2, title: "Pulp Fiction", name: "Pulp Fiction", overview: "A movie about Pulp Fiction", posterPath: previewPosterURL2),
-        Title(id: 3, title: "Movie movie", name: "Movie movie", overview: "A movie about Movies", posterPath: previewPosterURL3),
-        Title(id: 4, title: "No Poster", name: "No Poster", overview: "A movie with no poster", posterPath: nil)  // shows the fallback image in previews
+        Title(id: 1, title: "Monsters Inc", name: "Monsters Inc", overview: "A movie about Monsters Inc", posterPath: previewPosterURL1, mediaType: "movie"),
+        Title(id: 2, title: "Pulp Fiction", name: "Pulp Fiction", overview: "A movie about Pulp Fiction", posterPath: previewPosterURL2, mediaType: "movie"),
+        Title(id: 3, title: "Movie movie", name: "Movie movie", overview: "A movie about Movies", posterPath: previewPosterURL3, mediaType: "movie"),
+        Title(id: 4, title: "No Poster", name: "No Poster", overview: "A movie with no poster", posterPath: nil, mediaType: "movie")  // shows the fallback image in previews
     ]
 }
