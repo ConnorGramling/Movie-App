@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct UpcomingView: View {
-    let viewModel = ViewModel()
+    @State private var viewModel = UpcomingViewModel()
+    @State private var navigationPath = NavigationPath()
     
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $navigationPath) {
             GeometryReader {geo in
                 switch viewModel.upcomingStatus {
                 case .notStarted:
@@ -20,7 +21,12 @@ struct UpcomingView: View {
                     ProgressView()
                         .frame(width: geo.size.width, height: geo.size.height)
                 case .success:
-                    VerticalListView(titles: viewModel.upcomingMovies, canDelete: false)
+                    VerticalListView(titles: viewModel.upcomingMovies, canDelete: false) { title in
+                        navigationPath.append(title)
+                    }
+                        .refreshable {  // added here not in VerticalListView so the saved tab doesn't get it
+                            await Task { await viewModel.refreshUpcomingMovies() }.value    // own task so a screen rebuild during refresh can't cancel the network call
+                        }
                 case .failed(let underlyingError):
                     Text(underlyingError.localizedDescription)
                         .errorMessage()
@@ -29,6 +35,9 @@ struct UpcomingView: View {
             }
             .task {
                 await viewModel.getUpcomingMovies()
+            }
+            .navigationDestination(for: Title.self) { title in
+                TitleDetailView(title: title)
             }
         }
     }
