@@ -11,13 +11,14 @@ import SwiftData
 struct VerticalListView: View {
     var titles: [Title]
     let canDelete: Bool
+    let onSelect: (Title) -> Void   // the screen adds the title to its navigation path
     @Environment(\.modelContext) var modelContext
     @State private var deleteErrorMessage: String?
 
     var body: some View {
         List(titles) { title in
-            NavigationLink {        // simpler way to create navigation but loses features
-                TitleDetailView(title: title)
+            Button {
+                onSelect(title)
             } label: {
                 HStack {    // text outside the poster so the name shows even while loading or with no poster
                     PosterImage(posterPath: title.posterPath)
@@ -28,8 +29,11 @@ struct VerticalListView: View {
                         .font(.system(size: 14))
                         .bold()
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .frame(height: 150)
+                .contentShape(.rect)    // makes the whole row tappable, not just the poster and name
             }
+            .buttonStyle(.plain)    // keeps the name its normal color instead of blue
             .swipeActions(edge: .trailing) {
                 if canDelete {
                     Button {
@@ -59,5 +63,7 @@ struct VerticalListView: View {
 }
 
 #Preview {
-    VerticalListView(titles: Title.previewTitles, canDelete: true)
+    VerticalListView(titles: Title.previewTitles, canDelete: true) { title in
+        
+    }
 }
