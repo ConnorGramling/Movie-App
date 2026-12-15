@@ -28,6 +28,7 @@ struct Constants {
     static let tvSearchString = "TV Search"
     static let moviePlaceHolderString = "Search for a Movie"
     static let tvPlaceHolderString = "Search for a TV Show"
+    static let noResultsString = "No Results"
 
     // Save strings
     static let savedString = "Saved"     // popup after saving and the button once a title is saved

@@ -42,3 +42,13 @@ extension Text {
             .clipShape(.rect(cornerRadius: 10))
     }
 }
+
+extension Text {
+    // bold message for an empty list, like no saved titles or no search results
+    func emptyMessage() -> some View {
+        self
+            .padding()
+            .font(.title3)
+            .bold()
+    }
+}

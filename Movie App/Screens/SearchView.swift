@@ -28,10 +28,11 @@ struct SearchView: View {
             ScrollView {
                 if let error = searchViewModel.errorMessage {
                     Text(error)
-                        .foregroundStyle(.red)
-                        .padding()
-                        .background(.ultraThinMaterial)
-                        .clipShape(.rect(cornerRadius: 10))
+                        .errorMessage()
+                } else if !searchText.isEmpty && searchViewModel.searchTitles.isEmpty {     // empty text shows trending, so only a real search can have no results
+                    Text(Constants.noResultsString)
+                        .emptyMessage()
+                        .containerRelativeFrame([.horizontal, .vertical])   // centers it in the scroll view
                 }
                 
                 LazyVGrid(columns: [GridItem(), GridItem(), GridItem()]) {

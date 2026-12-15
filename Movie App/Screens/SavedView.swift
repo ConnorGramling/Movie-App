@@ -15,9 +15,7 @@ struct SavedView: View {
         NavigationStack {
             if savedTitles.isEmpty {
                 Text(Constants.noSavedTitlesString)
-                    .padding()
-                    .font(.title3)
-                    .bold()
+                    .emptyMessage()
             } else {
                 VerticalListView(titles: savedTitles, canDelete: true)
             }

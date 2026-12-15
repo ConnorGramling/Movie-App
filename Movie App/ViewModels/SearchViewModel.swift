@@ -28,6 +28,7 @@ class SearchViewModel {
             }
 
             print(error)
+            searchTitles = []   // so the error doesn't show above the last search's posters
             errorMessage = error.localizedDescription
         }
     }
