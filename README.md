@@ -4,6 +4,7 @@
 - Change 'YourAPIConfig' to just 'APIConfig' (in `Movie App/Networking/`)
 
 ## Bugs
+- Trailer player goes blank for a second and reloads when switching back to a tab that has a detail page open (YoutubePlayer reloads in updateUIView)
 
 ## Error handling to add
 
