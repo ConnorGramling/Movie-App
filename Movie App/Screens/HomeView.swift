@@ -97,17 +97,14 @@ struct HomeView: View {
 
     // saves a title and shows a message saying if it worked
     private func saveTitle(_ title: Title) {
-        modelContext.insert(title)
-
         do {
-            try modelContext.save()
+            try modelContext.saveTitle(title)
             saveFailed = false
             saveMessage = Constants.savedString
         } catch {
             print(error)
-            modelContext.rollback()     // removes the unsaved insert so it doesn't show up in saved anyway
             saveFailed = true
-            saveMessage = DataStoreError.saveFailed(underlyingError: error).localizedDescription
+            saveMessage = error.localizedDescription
         }
     }
 }

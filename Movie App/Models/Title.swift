@@ -60,6 +60,11 @@ class Title: Decodable, Identifiable, Hashable {
         voteAverage = try container.decodeIfPresent(Double.self, forKey: .voteAverage)
     }
     
+    // tv uses name and movies use title, this gives whichever one is there
+    var displayName: String {
+        (name ?? title) ?? ""
+    }
+
     // first 4 characters of the release date, nil when tmdb has no date
     var releaseYear: String? {
         guard let releaseDate, releaseDate.count >= 4 else { return nil }

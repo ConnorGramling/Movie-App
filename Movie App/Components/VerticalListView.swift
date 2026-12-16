@@ -25,7 +25,7 @@ struct VerticalListView: View {
                         .clipShape(.rect(cornerRadius: 10))
                         .padding(5)
 
-                    Text((title.name ?? title.title) ?? "")  //tv or movie
+                    Text(title.displayName)
                         .font(.system(size: 14))
                         .bold()
                 }
@@ -50,14 +50,11 @@ struct VerticalListView: View {
 
     // deletes a title from saved titles and saves right away, shows an error if it fails
     private func deleteTitle(_ title: Title) {
-        modelContext.delete(title)
-
         do {
-            try modelContext.save()     // without this the delete could be lost if the app closes before autosave
+            try modelContext.removeTitle(title)
         } catch {
             print(error)
-            modelContext.rollback()     // puts the title back in the list since it wasn't really deleted
-            deleteErrorMessage = DataStoreError.deleteFailed(underlyingError: error).localizedDescription
+            deleteErrorMessage = error.localizedDescription
         }
     }
 }

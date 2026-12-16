@@ -10,9 +10,6 @@ import SwiftData
 
 struct TitleDetailView: View {
     let title: Title
-    var titleName: String {
-        return (title.name ?? title.title) ?? ""        //combines both movie and tv names into one variable
-    }
     @State private var viewModel = TitleDetailViewModel()
     @Environment(\.modelContext) var modelContext
     @Query private var savedTitles: [Title]
@@ -35,7 +32,7 @@ struct TitleDetailView: View {
                             .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
 
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(titleName)
+                            Text(title.displayName)
                                 .font(.title2)
                                 .bold()
                                 .fixedSize(horizontal: false, vertical: true)   // wraps long names instead of cutting them off
@@ -143,17 +140,14 @@ struct TitleDetailView: View {
 
     // saves this title and shows a message saying if it worked, stays on screen so the message can be seen
     private func saveTitle() {
-        modelContext.insert(title)
-
         do {
-            try modelContext.save()
+            try modelContext.saveTitle(title)
             saveFailed = false
             saveMessage = Constants.savedString
         } catch {
             print(error)
-            modelContext.rollback()     // removes the unsaved insert so it doesn't show up in saved anyway
             saveFailed = true
-            saveMessage = DataStoreError.saveFailed(underlyingError: error).localizedDescription
+            saveMessage = error.localizedDescription
         }
     }
 }
