@@ -21,10 +21,6 @@ struct DataFetcher {
     func fetchTitles(for media: String, by type: String, with title:String? = nil) async throws -> [Title] {  //use async throws to call on seperate thread incase failure and to prevent app lag
         let fetchTitlesURL = try buildURL(media: media, type: type, searchPhrase: title)
 
-        guard let fetchTitlesURL = fetchTitlesURL else {
-            throw NetworkError.urlBuildFailed
-        }
-
         //print(fetchTitlesURL)
         var titles = try await fetchAndDecode(
             url: fetchTitlesURL,
@@ -57,10 +53,6 @@ struct DataFetcher {
         }
 
         let videosURL = try buildURL(media: media, type: "videos", titleId: id)
-
-        guard let videosURL = videosURL else {
-            throw NetworkError.urlBuildFailed
-        }
 
         let youtubeVideos = try await fetchAndDecode(
             url: videosURL,
@@ -135,7 +127,7 @@ struct DataFetcher {
     }
 
     // helper function change depending on what is needed from MovieAPI (ex: trending, top rated,...)
-    private func buildURL(media: String, type: String, searchPhrase:String? = nil, titleId: Int? = nil) throws -> URL? {
+    private func buildURL(media: String, type: String, searchPhrase:String? = nil, titleId: Int? = nil) throws -> URL {
         guard let baseURL = tmdbBaseURL else {
             throw NetworkError.missingConfig
         }

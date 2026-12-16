@@ -143,9 +143,7 @@ struct TitleDetailView: View {
 
     // saves this title and shows a message saying if it worked, stays on screen so the message can be seen
     private func saveTitle() {
-        let saveTitle = title
-               saveTitle.title = titleName
-               modelContext.insert(saveTitle)
+        modelContext.insert(title)
 
         do {
             try modelContext.save()
