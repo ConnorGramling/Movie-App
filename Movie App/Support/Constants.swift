@@ -65,11 +65,3 @@ enum TMDBVideoStrings: String {
     case trailer = "Trailer"
     case teaser = "Teaser"
 }
-
-// YouTube search URL pieces, unused since trailers come from TMDB, kept for reference
-//enum YoutubeURLStrings: String {
-//    case trailer = "trailer"
-//    case queryShorten = "q"
-//    case space = " "
-//    case key = "key"
-//}
