@@ -52,3 +52,27 @@ extension Text {
             .bold()
     }
 }
+
+extension Text {
+    // full width filled button, greys out when isEnabled is false
+    func primaryButton(isEnabled: Bool = true) -> some View {
+        self
+            .bold()
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .foregroundStyle(isEnabled ? Color.white : Color.secondary)
+            .background(isEnabled ? Color.buttonBorder : Color.gray.opacity(0.25), in: .rect(cornerRadius: 14))
+    }
+}
+
+extension Text {
+    // small rounded tag for short info like year or rating
+    func infoChip() -> some View {
+        self
+            .font(.subheadline)
+            .fontWeight(.medium)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(.quaternary, in: .capsule)
+    }
+}

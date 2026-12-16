@@ -24,51 +24,121 @@ struct TitleDetailView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading) {
-                Color.clear     // keeps the player's space the same while loading or when there's no trailer
-                    .aspectRatio(1.3, contentMode: .fit)
-                    .overlay {
-                        switch viewModel.videoIdStatus {
-                        case .notStarted:
-                            EmptyView()
-                        case .fetching:
-                            ProgressView()
-                        case .success:
-                            YoutubePlayer(videoId: viewModel.videoId)
-                        case .failed(let underlyingError):
-                            Text(underlyingError.localizedDescription)
-                                .errorMessage()
+            VStack(alignment: .leading, spacing: 16) {
+                trailerArea
+
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(alignment: .top, spacing: 14) {
+                        PosterImage(posterPath: title.posterPath)
+                            .frame(width: 100)
+                            .clipShape(.rect(cornerRadius: 10))
+                            .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
+
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(titleName)
+                                .font(.title2)
+                                .bold()
+                                .fixedSize(horizontal: false, vertical: true)   // wraps long names instead of cutting them off
+
+                            infoChips
                         }
                     }
-                
-                Text(titleName)
-                    .bold()
-                    .font(.title2)
-                    .padding(5)
-                
-                Text(title.overview ?? "")
-                    .padding(5)
-                
-                HStack {
-                    Spacer()
-                    
+
                     Button {
                         saveTitle()
                     } label: {
-                        Text(isSaved ? Constants.savedString : Constants.saveString)
-                            .ghostButton()
-                            .opacity(isSaved ? 0.5 : 1)     // ghostButton colors don't grey out on their own when disabled
+                        Text("\(Image(systemName: isSaved ? Constants.savedButtonIconString : Constants.saveButtonIconString)) \(isSaved ? Constants.savedString : Constants.saveString)")
+                            .primaryButton(isEnabled: !isSaved)
                     }
                     .disabled(isSaved)
-                    
-                    Spacer()
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(Constants.overviewString)
+                            .font(.headline)
+
+                        Text(title.overview ?? "")
+                            .foregroundStyle(.secondary)
+                            .lineSpacing(4)
+                    }
                 }
+                .padding(.horizontal)
             }
+            .padding(.bottom)
         }
         .fadingMessage($saveMessage, isError: saveFailed)
         .task {
             await viewModel.getVideoID(for: title)
         }
+    }
+
+    // trailer at youtube's 16:9 shape, blurred poster behind the loading spinner or the no trailer message
+    private var trailerArea: some View {
+        Color.clear     // keeps the player's space the same while loading or when there's no trailer
+            .aspectRatio(16 / 9, contentMode: .fit)
+            .overlay {
+                switch viewModel.videoIdStatus {
+                case .notStarted:
+                    blurredPoster
+                case .fetching:
+                    blurredPoster
+                        .overlay {
+                            ProgressView()
+                                .tint(.white)
+                        }
+                case .success:
+                    blurredPoster
+                        .overlay {
+                            YoutubePlayer(videoId: viewModel.videoId)   // poster shows through while youtube loads
+                        }
+                case .failed(let underlyingError):
+                    blurredPoster
+                        .overlay {
+                            if isNoTrailer(underlyingError) {     // expected for some titles, so a quiet message instead of an error
+                                Text(Constants.trailerUnavailableString)
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                            } else {
+                                Text(underlyingError.localizedDescription)
+                                    .errorMessage()
+                            }
+                        }
+                }
+            }
+            .clipped()
+    }
+
+    // the poster stretched over the trailer box, blurred and darkened so text on top is readable
+    private var blurredPoster: some View {
+        PosterImage(posterPath: title.posterPath, contentMode: .fill)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .blur(radius: 20)
+            .overlay(Color.black.opacity(0.35))
+    }
+
+    // year, rating, and movie or tv, each only shown when tmdb has it
+    private var infoChips: some View {
+        HStack(spacing: 8) {
+            if let year = title.releaseYear {
+                Text(year)
+                    .infoChip()
+            }
+            if let rating = title.voteAverage, rating > 0 {     // tmdb sends 0 for titles nobody has rated yet
+                Text("\(Image(systemName: Constants.ratingIconString)) \(rating.formatted(.number.precision(.fractionLength(1))))")
+                    .infoChip()
+            }
+            if let mediaType = title.mediaType {
+                Text(mediaType == "tv" ? Constants.tvLabelString : Constants.movieLabelString)
+                    .infoChip()
+            }
+        }
+    }
+
+    // true when the trailer failed only because tmdb has none, not because of a real error
+    private func isNoTrailer(_ error: Error) -> Bool {
+        if case NetworkError.noTrailerFound? = error as? NetworkError {
+            return true
+        }
+        return false
     }
 
     // saves this title and shows a message saying if it worked, stays on screen so the message can be seen

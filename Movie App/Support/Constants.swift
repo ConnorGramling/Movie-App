@@ -37,6 +37,11 @@ struct Constants {
     // Trailer strings
     static let trailerUnavailableString = "No trailer available"
 
+    // Detail screen strings
+    static let overviewString = "Overview"
+    static let movieLabelString = "Movie"
+    static let tvLabelString = "TV"
+
     // Icons (SF Symbols)
     static let homeIconString = "house"
     static let upcomingIconString = "play.circle"
@@ -46,6 +51,9 @@ struct Constants {
     static let movieIconString = "movieclapper"
     static let posterFallbackIconString = "film"
     static let deleteIconString = "trash"
+    static let saveButtonIconString = "bookmark"
+    static let savedButtonIconString = "bookmark.fill"
+    static let ratingIconString = "star.fill"
 
     // URLs
     static let posterURLStart = "https://image.tmdb.org/t/p/w500"

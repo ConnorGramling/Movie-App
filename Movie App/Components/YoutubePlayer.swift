@@ -15,7 +15,11 @@ struct YoutubePlayer: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
-        return WKWebView(frame: .zero, configuration: config)
+        let webView = WKWebView(frame: .zero, configuration: config)
+        webView.isOpaque = false    // see-through until youtube loads, so whatever is behind shows instead of a white box
+        webView.backgroundColor = .clear
+        webView.scrollView.backgroundColor = .clear
+        return webView
     }
     
     func updateUIView(_ uiView: WKWebView, context: Context) {

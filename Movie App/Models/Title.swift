@@ -22,14 +22,18 @@ class Title: Decodable, Identifiable, Hashable {
     var overview: String?
     var posterPath: String?
     var mediaType: String?  // "movie" or "tv", set by DataFetcher since most tmdb lists don't include it
+    var releaseDate: String?    // "yyyy-mm-dd", movies send release_date and tv sends first_air_date
+    var voteAverage: Double?    // tmdb rating out of 10
 
-    init(id: Int? = nil, title: String? = nil, name: String? = nil, overview: String? = nil, posterPath: String? = nil, mediaType: String? = nil) {
+    init(id: Int? = nil, title: String? = nil, name: String? = nil, overview: String? = nil, posterPath: String? = nil, mediaType: String? = nil, releaseDate: String? = nil, voteAverage: Double? = nil) {
          self.id = id
         self.title = title
         self.name = name
         self.overview = overview
         self.posterPath = posterPath
         self.mediaType = mediaType
+        self.releaseDate = releaseDate
+        self.voteAverage = voteAverage
     }
     
     enum CodingKeys: CodingKey {
@@ -38,6 +42,9 @@ class Title: Decodable, Identifiable, Hashable {
         case name
         case overview
         case posterPath
+        case releaseDate
+        case firstAirDate
+        case voteAverage
     }
     
     required init(from decoder: any Decoder) throws {
@@ -48,8 +55,17 @@ class Title: Decodable, Identifiable, Hashable {
         overview = try container.decodeIfPresent(String.self, forKey: .overview)
         posterPath = try container.decodeIfPresent(String.self, forKey: .posterPath)
         mediaType = nil     // not in the json, DataFetcher fills it in
+        releaseDate = try container.decodeIfPresent(String.self, forKey: .releaseDate)
+            ?? container.decodeIfPresent(String.self, forKey: .firstAirDate)
+        voteAverage = try container.decodeIfPresent(Double.self, forKey: .voteAverage)
     }
     
+    // first 4 characters of the release date, nil when tmdb has no date
+    var releaseYear: String? {
+        guard let releaseDate, releaseDate.count >= 4 else { return nil }
+        return String(releaseDate.prefix(4))
+    }
+
     // true if this title is in the saved list, matches id + media type since a movie and a tv show can share an id
     func isSaved(in savedTitles: [Title]) -> Bool {
         savedTitles.contains { $0.id == id && $0.mediaType == mediaType }
@@ -62,7 +78,7 @@ class Title: Decodable, Identifiable, Hashable {
 
     // for testing
     static var previewTitles = [
-        Title(id: 1, title: "Monsters Inc", name: "Monsters Inc", overview: "A movie about Monsters Inc", posterPath: previewPosterURL1, mediaType: "movie"),
+        Title(id: 1, title: "Monsters Inc", name: "Monsters Inc", overview: "A movie about Monsters Inc", posterPath: previewPosterURL1, mediaType: "movie", releaseDate: "2001-11-02", voteAverage: 7.8),
         Title(id: 2, title: "Pulp Fiction", name: "Pulp Fiction", overview: "A movie about Pulp Fiction", posterPath: previewPosterURL2, mediaType: "movie"),
         Title(id: 3, title: "Movie movie", name: "Movie movie", overview: "A movie about Movies", posterPath: previewPosterURL3, mediaType: "movie"),
         Title(id: 4, title: "No Poster", name: "No Poster", overview: "A movie with no poster", posterPath: nil, mediaType: "movie")  // shows the fallback image in previews

@@ -13,8 +13,10 @@
 ## Future Features
 - ai movie recommendation
 - delete saved animation
+- when pressing saved button again unsaves and removes from saved list
 
 ## Style updates
 - Change search tv/movie switch icon into a pill switch in center header
-- Redo Details screen
+- update home screen featured title buttons to better match details page button
+- each pages style
 
