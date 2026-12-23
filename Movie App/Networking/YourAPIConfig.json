@@ -3,5 +3,7 @@
     "tmdbAPIKey":"YOUR_KEY",
     "youtubeBaseURL":"https://youtube.com/embed",
     "youtubeAPIKey":"YOUR_KEY",
-    "youtubeSearchURL":"https://www.googleapis.com/youtube/v3/search"
+    "youtubeSearchURL":"https://www.googleapis.com/youtube/v3/search",
+    "claudeBaseURL":"https://api.anthropic.com",
+    "claudeAPIKey":"YOUR_KEY"
 }

@@ -16,5 +16,8 @@ build/
 # Sensitive API keys and credentials
 APIConfig.json
 
+# Private notes, like key expiration dates
+PRIVATE_NOTES.md
+
 # AI instructions
 CLAUDE.md

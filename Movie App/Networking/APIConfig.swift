@@ -11,6 +11,8 @@ struct APIConfig: Decodable {
     let tmdbBaseURL: String
     let tmdbAPIKey: String
     let youtubeBaseURL: String
+    let claudeBaseURL: String
+    let claudeAPIKey: String    // private, only goes in APIConfig.json which git ignores
 //    let youtubeAPIKey : String      // only used by the old youtube search, extra keys in the json are just ignored
 //    let youtubeSearchURL : String
     
