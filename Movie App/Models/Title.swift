@@ -21,7 +21,7 @@ class Title: Decodable, Identifiable, Hashable {
     var name: String?   // for tv
     var overview: String?
     var posterPath: String?
-    var mediaType: String?  // "movie" or "tv", set by DataFetcher since most tmdb lists don't include it
+    var mediaType: String?  // "movie" or "tv", set by TMDBFetcher since most tmdb lists don't include it
     var releaseDate: String?    // "yyyy-mm-dd", movies send release_date and tv sends first_air_date
     var voteAverage: Double?    // tmdb rating out of 10
 
@@ -54,7 +54,7 @@ class Title: Decodable, Identifiable, Hashable {
         name = try container.decodeIfPresent(String.self, forKey: .name)
         overview = try container.decodeIfPresent(String.self, forKey: .overview)
         posterPath = try container.decodeIfPresent(String.self, forKey: .posterPath)
-        mediaType = nil     // not in the json, DataFetcher fills it in
+        mediaType = nil     // not in the json, TMDBFetcher fills it in
         releaseDate = try container.decodeIfPresent(String.self, forKey: .releaseDate)
             ?? container.decodeIfPresent(String.self, forKey: .firstAirDate)
         voteAverage = try container.decodeIfPresent(Double.self, forKey: .voteAverage)

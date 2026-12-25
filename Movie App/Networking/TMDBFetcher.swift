@@ -1,5 +1,5 @@
 //
-//  DataFetcher.swift
+//  TMDBFetcher.swift
 //  Movie App
 //
 //  Created by Connor on 10/20/26.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct DataFetcher {
+struct TMDBFetcher {
     let tmdbBaseURL = APIConfig.shared?.tmdbBaseURL
     let tmdbAPIKey = APIConfig.shared?.tmdbAPIKey  // ? optional stops definition if nil after shared
 

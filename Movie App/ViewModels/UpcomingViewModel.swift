@@ -11,7 +11,7 @@ import Foundation
 class UpcomingViewModel {
     private(set) var upcomingStatus: FetchStatus = .notStarted
     private(set) var upcomingMovies: [Title] = []
-    private let dataFetcher = DataFetcher()
+    private let tmdbFetcher = TMDBFetcher()
 
     // loads upcoming movies the first time, then reuses them so switching tabs doesn't reload
     func getUpcomingMovies() async {
@@ -31,7 +31,7 @@ class UpcomingViewModel {
     // fetches upcoming movies and updates upcomingStatus
     private func fetchUpcomingMovies() async {
         do {
-            upcomingMovies = try await dataFetcher.fetchTitles(for: "movie", by: "upcoming")
+            upcomingMovies = try await tmdbFetcher.fetchTitles(for: "movie", by: "upcoming")
             upcomingStatus = .success
         } catch {
             if error.isCancellation {     // a cancelled load isn't a real failure, keep the list already on screen

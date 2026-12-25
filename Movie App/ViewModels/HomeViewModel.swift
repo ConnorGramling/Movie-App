@@ -15,7 +15,7 @@ class HomeViewModel {
     private(set) var topRatedMovies: [Title] = []
     private(set) var topRatedTV: [Title] = []
     private(set) var heroTitle: Title?     // nil until trending movies load, home hides the hero section until then
-    private let dataFetcher = DataFetcher()
+    private let tmdbFetcher = TMDBFetcher()
 
     // loads home titles the first time, then reuses them so switching tabs doesn't reload
     func getTitles() async {
@@ -35,10 +35,10 @@ class HomeViewModel {
     // fetches all 4 home lists at once and picks a random hero title
     private func fetchHomeTitles() async {
         do {
-            async let tMovies = dataFetcher.fetchTitles(for: "movie", by: "trending")
-            async let tTV = dataFetcher.fetchTitles(for: "tv", by: "trending")
-            async let tRMovies = dataFetcher.fetchTitles(for: "movie", by: "top_rated")
-            async let tRTV = dataFetcher.fetchTitles(for: "tv", by: "top_rated")
+            async let tMovies = tmdbFetcher.fetchTitles(for: "movie", by: "trending")
+            async let tTV = tmdbFetcher.fetchTitles(for: "tv", by: "trending")
+            async let tRMovies = tmdbFetcher.fetchTitles(for: "movie", by: "top_rated")
+            async let tRTV = tmdbFetcher.fetchTitles(for: "tv", by: "top_rated")
 
             // set all 4 at once after they all finish, so a cancel can't leave some lists updated and some empty
             (trendingMovies, trendingTV, topRatedMovies, topRatedTV) = try await (tMovies, tTV, tRMovies, tRTV)

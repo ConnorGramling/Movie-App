@@ -8,8 +8,8 @@
 import Foundation
 
 // OLD youtube search trailer lookup, all commented out and kept for reference
-// replaced by TMDB videos (DataFetcher.fetchVideoId(for: Title)) since search picked wrong trailers and the api allows ~100 searches/day
-// to bring it back: uncomment these, the youtubeAPIKey/youtubeSearchURL fields in APIConfig, and move the properties and function into DataFetcher
+// replaced by TMDB videos (TMDBFetcher.fetchVideoId(for: Title)) since search picked wrong trailers and the api allows ~100 searches/day
+// to bring it back: uncomment these, the youtubeAPIKey/youtubeSearchURL fields in APIConfig, and move the properties and function into TMDBFetcher
 
 // YouTube search URL pieces, unused since trailers come from TMDB, kept for reference
 //enum YoutubeURLStrings: String {
@@ -19,11 +19,11 @@ import Foundation
 //    case key = "key"
 //}
 
-// DataFetcher properties the old search used
+// TMDBFetcher properties the old search used
 //    let youtubeSearchURL = APIConfig.shared?.youtubeSearchURL    // only used by the old youtube search fetchVideoId
 //    let youtubeAPIKey = APIConfig.shared?.youtubeAPIKey
 
-// old DataFetcher function, searched youtube for "<title> trailer" and took the first result
+// old TMDBFetcher function, searched youtube for "<title> trailer" and took the first result
 //    //https://www.googleapis.com/youtube/v3/search?q=Breaking%20Bad%20trailer&key=APIKEY
 //    func fetchVideoId(for title: String) async throws -> String {
 //        guard let baseSearchURL = youtubeSearchURL else {
