@@ -44,6 +44,20 @@ enum NetworkError: Error, LocalizedError {
     }
 }
 
+enum ChatError: Error, LocalizedError {
+    case badKey     // wrong or expired, the expiration date is in PRIVATE_NOTES.md
+    case noReply    // reply was cut off or declined
+
+    var errorDescription: String? {
+        switch self {
+            case .badKey:
+                return "The chat key is invalid or expired."
+            case .noReply:
+                return "Couldn't come up with a reply."
+        }
+    }
+}
+
 enum DataStoreError: Error, LocalizedError {
     case saveFailed(underlyingError: Error)
     case deleteFailed(underlyingError: Error)

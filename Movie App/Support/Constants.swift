@@ -12,6 +12,7 @@ struct Constants {
     // Tab and button strings
     static let homeString = "Home"
     static let upcomingString = "Upcoming"
+    static let chatTabString = "AI Picks"
     static let searchString = "Search"
     static let saveString = "Save"
     static let savedTabString = "Saved"
@@ -42,9 +43,23 @@ struct Constants {
     static let movieLabelString = "Movie"
     static let tvLabelString = "TV"
 
+    // Chat strings
+    static let chatBotNameString = "Movie Picker"    // also used in the bot's personality, so it knows its own name
+    static let messagePlaceHolderString = "Message"
+    static let sendString = "Send"
+    static let newChatString = "New Chat"
+    static let typingString = "Typing"
+    static let tryAgainString = "Try Again"
+    static let suggestionsMissingString = "Couldn't load those titles"
+    static let chatBottomID = "chatBottom"  // marks the end of the chat for scrolling
+
     // Icons (SF Symbols)
     static let homeIconString = "house"
     static let upcomingIconString = "play.circle"
+    static let chatIconString = "sparkles"
+    static let newChatIconString = "arrow.counterclockwise"
+    static let sendIconString = "arrow.up.circle.fill"
+    static let typingIconString = "ellipsis"
     static let searchIconString = "magnifyingglass"
     static let savedIconString = "bookmark"
     static let tvIconString = "tv"

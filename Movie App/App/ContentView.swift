@@ -16,6 +16,9 @@ struct ContentView: View {
             Tab(Constants.upcomingString, systemImage: Constants.upcomingIconString){
                 UpcomingView()
             }
+            Tab(Constants.chatTabString, systemImage: Constants.chatIconString){
+                ChatView()
+            }
             Tab(Constants.searchString, systemImage: Constants.searchIconString){
                 SearchView()
             }

@@ -36,7 +36,7 @@ extension Text {
     // red text on a frosted card, used for every error shown to the user
     func errorMessage() -> some View {
         self
-            .foregroundStyle(.red)
+            .foregroundStyle(.errorRed)
             .padding()
             .background(.ultraThinMaterial)
             .clipShape(.rect(cornerRadius: 10))
@@ -61,7 +61,7 @@ extension Text {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
             .foregroundStyle(isEnabled ? Color.white : Color.secondary)
-            .background(isEnabled ? Color.buttonBorder : Color.gray.opacity(0.25), in: .rect(cornerRadius: 14))
+            .background(isEnabled ? Color.buttonBorder : Color.disabledButton, in: .rect(cornerRadius: 14))
     }
 }
 
@@ -74,5 +74,35 @@ extension Text {
             .padding(.horizontal, 10)
             .padding(.vertical, 5)
             .background(.quaternary, in: .capsule)
+    }
+}
+
+extension Text {
+    // message bubble like the ios messages app, the small corner points at whoever sent it
+    func chatBubble(isFromUser: Bool) -> some View {
+        self
+            .foregroundStyle(isFromUser ? Color.white : Color.primary)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 9)
+            .background(
+                isFromUser ? Color.chatAccent : Color.botBubble,
+                in: .rect(topLeadingRadius: 18, bottomLeadingRadius: isFromUser ? 18 : 4, bottomTrailingRadius: isFromUser ? 4 : 18, topTrailingRadius: 18)
+            )
+    }
+}
+
+extension Text {
+    // small outlined capsule for a tappable answer in the chat
+    func quickReply() -> some View {
+        self
+            .font(.subheadline)
+            .foregroundStyle(.chatAccent)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background {
+                Capsule()
+                    .stroke(.chatAccent)
+            }
+            .contentShape(.capsule)
     }
 }

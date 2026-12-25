@@ -40,7 +40,7 @@ struct VerticalListView: View {
                         deleteTitle(title)
                     } label: {
                         Image(systemName: Constants.deleteIconString)
-                            .tint(.red)
+                            .tint(.errorRed)
                     }
                 }
             }

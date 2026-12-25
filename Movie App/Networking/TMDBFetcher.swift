@@ -33,6 +33,17 @@ struct TMDBFetcher {
         return titles
     }
 
+    // searches for one exact title, nil when nothing from around that year matches
+    func findTitle(named name: String, year: Int, media: String) async throws -> Title? {
+        let results = try await fetchTitles(for: media, by: "search", with: name)
+        let matches = results.filter { title in
+            guard let releaseYear = Int(title.releaseYear ?? "") else { return false }
+            return abs(releaseYear - year) <= 1     // release years can be one off between countries
+        }
+
+        return matches.first { $0.displayName.localizedCaseInsensitiveCompare(name) == .orderedSame } ?? matches.first
+    }
+
     // tmdb only sends the end of the poster path, this adds the start so it's a full image url
     private func addPosterPath(to titles: inout [Title]) {
         for index in titles.indices {   //gives index for all titles in array
